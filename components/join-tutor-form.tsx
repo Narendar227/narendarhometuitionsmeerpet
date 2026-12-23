@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { WHATSAPP_COMMUNITY, WHATSAPP_NUMBER } from '@/lib/site'
+import { WHATSAPP_NUMBER } from '@/lib/site'
 import { CheckCircle2, MessageCircle, Send } from 'lucide-react'
 import Link from 'next/link'
 import { useState, type FormEvent } from 'react'
@@ -34,7 +34,6 @@ const FIELD_LABELS: Record<string, string> = {
   fullName: 'Full Name',
   mobile: 'Mobile Number',
   whatsapp: 'WhatsApp Number',
-  email: 'Email',
   gender: 'Gender',
   qualification: 'Qualification',
   experience: 'Experience',
@@ -53,14 +52,21 @@ export function JoinTutorForm() {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
 
-    const lines = ['*New Tutor Registration — Narendar Home Tuitions Meerpet*', '']
+    const lines = [
+      'Hello Narendar Home Tuitions,',
+      '',
+      'I am interested in joining as a tutor.',
+      '',
+      'Tutor Details:',
+    ]
     for (const key of Object.keys(FIELD_LABELS)) {
       const value = (data.get(key) as string | null)?.trim()
       lines.push(`*${FIELD_LABELS[key]}:* ${value || '—'}`)
     }
 
+    lines.push('', 'Thank you.')
     const message = encodeURIComponent(lines.join('\n'))
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer')
+    window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`
 
     setSubmitted(true)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -91,31 +97,8 @@ export function JoinTutorForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8"
+      className="rounded-3xl border border-border bg-card p-6 pb-24 shadow-sm sm:p-8 sm:pb-8"
     >
-      <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-border bg-secondary/50 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <MessageCircle className="size-5" />
-          </span>
-          <div>
-            <p className="text-sm font-semibold text-foreground">Join our WhatsApp community</p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Follow this link to join and get the latest tuition updates and openings.
-            </p>
-          </div>
-        </div>
-        <Button
-          render={
-            <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer" />
-          }
-          className="h-11 shrink-0 gap-2 rounded-full px-6 text-sm font-semibold"
-        >
-          <MessageCircle className="size-4" />
-          Join Community
-        </Button>
-      </div>
-
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full Name" htmlFor="fullName">
           <input id="fullName" name="fullName" required placeholder="Your full name" className={fieldClass} />
@@ -125,9 +108,6 @@ export function JoinTutorForm() {
         </Field>
         <Field label="WhatsApp Number" htmlFor="whatsapp">
           <input id="whatsapp" name="whatsapp" type="tel" required placeholder="10-digit WhatsApp number" className={fieldClass} />
-        </Field>
-        <Field label="Email" htmlFor="email">
-          <input id="email" name="email" type="email" required placeholder="you@example.com" className={fieldClass} />
         </Field>
         <Field label="Gender" htmlFor="gender">
           <select id="gender" name="gender" required defaultValue="" className={fieldClass}>
@@ -176,7 +156,7 @@ export function JoinTutorForm() {
         className="mt-6 h-12 w-full gap-2 rounded-full text-base font-semibold sm:w-auto sm:px-10"
       >
         <Send className="size-4" />
-        Submit
+        Submit via WhatsApp
       </Button>
     </form>
   )

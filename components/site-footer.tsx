@@ -1,5 +1,5 @@
-import { BUSINESS_NAME, LOCATION, NAV_LINKS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP } from '@/lib/site'
-import { MapPin, MessageCircle, Phone } from 'lucide-react'
+import { BUSINESS_NAME, LOCATION, NAV_LINKS, PHONE_DISPLAY, WHATSAPP } from '@/lib/site'
+import { MapPin, MessageCircle } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -22,7 +22,7 @@ export function SiteFooter() {
             <div className="flex items-center gap-2.5">
               <span className="flex size-12 items-center justify-center overflow-hidden rounded-xl bg-primary-foreground">
                 <Image
-                  src="/images/narendar-logo.png"
+                  src="/images/narendar-logo-new.png"
                   alt={`${BUSINESS_NAME} logo`}
                   width={96}
                   height={96}
@@ -77,17 +77,7 @@ export function SiteFooter() {
               Get In Touch
             </h3>
             <ul className="mt-4 flex flex-col gap-3">
-              <li>
-                <a
-                  href={PHONE_TEL}
-                  className="flex items-center gap-3 text-sm text-primary-foreground/90 transition-colors hover:text-primary-foreground"
-                >
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-primary-foreground/10">
-                    <Phone className="size-4" />
-                  </span>
-                  {PHONE_DISPLAY}
-                </a>
-              </li>
+              <li className="text-sm text-primary-foreground/80">Phone: {PHONE_DISPLAY}</li>
               <li>
                 <a
                   href={WHATSAPP}

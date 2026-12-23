@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { MapPin, MessageCircle, Phone } from 'lucide-react'
-import { LOCATION, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from './site-data'
+import { MapPin, MessageCircle } from 'lucide-react'
+import { LOCATION, PHONE_DISPLAY, WHATSAPP_URL } from './site-data'
 
 const QUICK_LINKS = [
   { label: 'Home', href: '/' },
@@ -38,7 +38,7 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             <span className="inline-flex w-fit rounded-2xl bg-brand-foreground p-2">
               <Image
-                src="/images/narendar-logo.png"
+                src="/images/narendar-logo-new.png"
                 alt="Narendar Home Tuitions"
                 width={150}
                 height={150}
@@ -98,10 +98,7 @@ export function Footer() {
               ))}
             </ul>
             <div className="flex flex-col gap-2">
-              <a href={PHONE_TEL} className="flex items-center gap-2 text-sm font-medium hover:text-gold">
-                <Phone className="size-4 text-gold" />
-                {PHONE_DISPLAY}
-              </a>
+              <p className="text-sm text-brand-foreground/75">Phone: {PHONE_DISPLAY}</p>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"

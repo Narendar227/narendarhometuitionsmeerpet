@@ -42,11 +42,13 @@ export function JoinParentForm() {
     const get = (name: string) => (data.get(name) as string)?.trim() || '—'
 
     const message = [
-      '*New Parent Enquiry — Narendar Home Tuitions Meerpet*',
+      'Hello Narendar Home Tuitions,',
       '',
+      'I am interested in your home tuition services.',
+      '',
+      'Parent Details:',
       `Parent Name: ${get('parentName')}`,
-      `Mobile: ${get('mobile')}`,
-      `Email: ${get('email')}`,
+      `Mobile Number: ${get('mobile')}`,
       `Student Name: ${get('studentName')}`,
       `Class: ${get('class')}`,
       `Board: ${get('board')}`,
@@ -54,12 +56,13 @@ export function JoinParentForm() {
       `Preferred Tutor: ${get('preferredTutor')}`,
       `Locality: ${get('locality')}`,
       `Home Address: ${get('address')}`,
-      `Preferred Time: ${get('time')}`,
-      `Budget: ${get('budget')}`,
+      `Preferred Tuition Time: ${get('time')}`,
       `Additional Requirements: ${get('notes')}`,
+      '',
+      'Thank you.',
     ].join('\n')
 
-    window.open(`https://wa.me/916304079622?text=${encodeURIComponent(message)}`, '_blank')
+    window.location.href = `https://wa.me/916304079622?text=${encodeURIComponent(message)}`
     setSubmitted(true)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -87,7 +90,7 @@ export function JoinParentForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8"
+      className="rounded-3xl border border-border bg-card p-6 pb-24 shadow-sm sm:p-8 sm:pb-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Parent Name" htmlFor="parentName">
@@ -95,9 +98,6 @@ export function JoinParentForm() {
         </Field>
         <Field label="Mobile Number" htmlFor="mobile">
           <input id="mobile" name="mobile" type="tel" required placeholder="10-digit mobile number" className={fieldClass} />
-        </Field>
-        <Field label="Email" htmlFor="email" optional>
-          <input id="email" name="email" type="email" placeholder="you@example.com" className={fieldClass} />
         </Field>
         <Field label="Student Name" htmlFor="studentName">
           <input id="studentName" name="studentName" required placeholder="Student's name" className={fieldClass} />
@@ -138,9 +138,6 @@ export function JoinParentForm() {
         <Field label="Preferred Tuition Time" htmlFor="time">
           <input id="time" name="time" required placeholder="e.g. Weekdays 5–7 PM" className={fieldClass} />
         </Field>
-        <Field label="Budget" htmlFor="budget">
-          <input id="budget" name="budget" placeholder="e.g. ₹3000 – ₹5000 / month" className={fieldClass} />
-        </Field>
         <Field label="Additional Requirements" htmlFor="notes" full>
           <textarea id="notes" name="notes" rows={3} placeholder="Anything else we should know?" className={`${fieldClass} resize-none`} />
         </Field>
@@ -151,7 +148,7 @@ export function JoinParentForm() {
         className="mt-6 h-13 w-full gap-2 rounded-full bg-brand text-base font-semibold text-brand-foreground hover:bg-brand/90 sm:w-auto sm:px-10"
       >
         <Send className="size-4" />
-        Submit
+        Submit via WhatsApp
       </Button>
     </form>
   )

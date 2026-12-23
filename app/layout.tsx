@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       'Expert, certified home tutors for all classes, subjects and boards in Meerpet, Hyderabad areas. Personalized learning with experienced tutors. Learn Today, Lead Tomorrow.',
     images: [
       {
-        url: '/images/narendar-logo.png',
+        url: '/images/narendar-logo-new.png',
         width: 1200,
         height: 1200,
         alt: 'Narendar Home Tuitions logo',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: 'Narendar Home Tuitions Meerpet | Home Tutors in Meerpet Hyderabad',
     description:
       'Expert home tutors for all classes, subjects and boards in Meerpet, Hyderabad areas.',
-    images: ['/images/narendar-logo.png'],
+    images: ['/images/narendar-logo-new.png'],
   },
   robots: {
     index: true,
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#102A43',
+  themeColor: '#08275E',
   width: 'device-width',
   initialScale: 1,
 }
@@ -87,7 +87,7 @@ const jsonLd = {
   '@type': 'LocalBusiness',
   '@id': `${siteUrl}#business`,
   name: 'Narendar Home Tuitions',
-  image: `${siteUrl}/images/narendar-logo.png`,
+  image: `${siteUrl}/images/narendar-logo-new.png`,
   url: siteUrl,
   telephone: '+91-6304079622',
   slogan: 'Learn Today, Lead Tomorrow',

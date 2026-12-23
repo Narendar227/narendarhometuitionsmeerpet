@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { GraduationCap, Menu, Phone, UserPlus, X } from 'lucide-react'
+import { GraduationCap, Menu, UserPlus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { PHONE_TEL } from './site-data'
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -49,7 +48,7 @@ export function Navbar() {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label="Narendar Home Tuitions home">
           <Image
-            src="/images/narendar-logo.png"
+            src="/images/narendar-logo-new.png"
             alt="Narendar Home Tuitions"
             width={140}
             height={140}
@@ -72,14 +71,6 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Button
-            render={<a href={PHONE_TEL} />}
-            variant="outline"
-            className="h-11 gap-2 rounded-full border-brand/25 bg-background px-4 text-sm font-semibold text-brand hover:bg-secondary"
-          >
-            <Phone className="size-4" />
-            Call
-          </Button>
           <Button
             render={<Link href="/join-tutor" />}
             variant="outline"
@@ -129,15 +120,6 @@ export function Navbar() {
           ))}
         </ul>
         <div className="mt-3 flex flex-col gap-2">
-          <Button
-            render={<a href={PHONE_TEL} />}
-            onClick={() => setOpen(false)}
-            variant="outline"
-            className="h-12 w-full gap-2 rounded-full border-brand/25 bg-background text-base font-semibold text-brand hover:bg-secondary"
-          >
-            <Phone className="size-4" />
-            Call
-          </Button>
           <Button
             render={<Link href="/join-parent" />}
             onClick={() => setOpen(false)}

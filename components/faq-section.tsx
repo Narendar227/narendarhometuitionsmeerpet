@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'How are the fees decided?',
-    a: 'Fees depend on the class, subject and number of sessions per week. We keep our pricing transparent and affordable with no hidden charges — just call us for a quick quote.',
+    a: 'Fees depend on the class, subject and number of sessions per week. We keep our pricing transparent and affordable with no hidden charges — message us on WhatsApp for a quick quote.',
   },
   {
     q: 'Do you offer online tuition as well?',

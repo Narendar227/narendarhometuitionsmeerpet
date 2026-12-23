@@ -2,12 +2,11 @@
 
 import { Reveal } from '@/components/reveal'
 import { Button } from '@/components/ui/button'
-import { LOCATION, PHONE_DISPLAY, PHONE_TEL, WHATSAPP } from '@/lib/site'
-import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
+import { LOCATION, WHATSAPP } from '@/lib/site'
+import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Send } from 'lucide-react'
 import { useState } from 'react'
 
 const contactInfo = [
-  { icon: Phone, label: 'Call Us', value: PHONE_DISPLAY, href: PHONE_TEL },
   { icon: MessageCircle, label: 'WhatsApp', value: 'Message us anytime', href: WHATSAPP },
   { icon: MapPin, label: 'Location', value: `${LOCATION}, Hyderabad`, href: '#map' },
   { icon: Clock, label: 'Hours', value: 'Mon – Sun, 6 AM – 11 PM' },
@@ -33,8 +32,7 @@ export function ContactSection() {
               Book your parent enquiry today
             </h2>
             <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-              Fill in the form and our team will call you back within a few hours to arrange the
-              perfect tutor for your child.
+              Fill in the form and our team will respond within a few hours to arrange the perfect tutor for your child.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -74,8 +72,7 @@ export function ContactSection() {
                     Thank you!
                   </h3>
                   <p className="mt-2 max-w-sm text-muted-foreground">
-                    Your request has been received. Our team will call you shortly to schedule your
-                    parent enquiry.
+                    Your request has been received. Our team will get in touch shortly to schedule your parent enquiry.
                   </p>
                   <Button
                     className="mt-6 rounded-full"
@@ -152,10 +149,7 @@ export function ContactSection() {
                     Request Free Demo
                   </Button>
                   <p className="text-center text-xs text-muted-foreground">
-                    Prefer to talk? Call us at{' '}
-                    <a href={PHONE_TEL} className="font-semibold text-primary hover:underline">
-                      {PHONE_DISPLAY}
-                    </a>
+                    You can also message us directly on WhatsApp.
                   </p>
                 </form>
               )}
